@@ -1,0 +1,12 @@
+{
+  "name": "christmas-village-2026",
+  "version": "1.0.0",
+  "description": "Ngôi Làng Giáng Sinh 2026 — Ứng dụng web tương tác chung thời gian thực cho bạn bè và người thân.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

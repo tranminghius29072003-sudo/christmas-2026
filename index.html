@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ngôi Làng Giáng Sinh 2026 · Cùng Hiếu, Bạn Bè &amp; Người Thân</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a1b22'/%3E%3Cpath d='M32 10l5.6 13.8L52 25.4 41.2 34.8 44.4 49 32 41.4 19.6 49l3.2-14.2L12 25.4l14.4-1.6z' fill='%23f3d27a'/%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="Ngôi Làng Giáng Sinh 2026 tương tác chung cho bạn bè và người thân — cùng gửi điều ước lên Santa, chia sẻ ảnh kỷ niệm với 3 chế độ riêng tư, chơi mini-game nhận quà hịn Có Hiếu!"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="xmas" id="xmas-root" data-theme="pine">
+      <!-- Original 2.5D Animated Christmas Village Canvas -->
+      <canvas
+        id="scene-canvas"
+        class="xm-scene"
+        aria-label="Ngôi Làng Giáng Sinh 2026 với nhà gỗ, người tuyết, cây thông rực rỡ, tuần lộc, đèn trời và pháo hoa"
+      ></canvas>
+
+      <div class="xm-vignette" aria-hidden="true"></div>
+
+      <!-- Top Navigation Bar -->
+      <header class="xm-topbar" aria-label="Thanh điều khiển Ngôi Làng">
+        <div class="xm-brand-wrap">
+          <div class="xm-brand-row">
+            <h1 class="xm-brand-title">Ngôi Làng Giáng Sinh</h1>
+            <button type="button" class="xm-room-pill" id="btn-share-room" title="Sao chép link mời bạn bè &amp; người thân vào chung phòng">
+              <span>🔗 Phòng: <strong id="room-code-label">NOEL-2026</strong></span>
+              <span class="xm-room-share-tag">Mời bạn bè</span>
+            </button>
+          </div>
+          <div class="xm-user-row">
+            <span class="xm-user-hello" id="user-hello">Khách ghé thăm</span>
+            <button type="button" class="xm-link-btn" id="btn-edit-profile">Đổi tên / phòng</button>
+          </div>
+        </div>
+
+        <div class="xm-top-actions">
+          <div class="xm-countdown" id="countdown-pill" aria-live="off">
+            <span class="xm-countdown-dot" aria-hidden="true"></span>
+            <span id="countdown-text">Đếm ngược Giáng Sinh...</span>
+          </div>
+
+          <button type="button" class="xm-icon-btn" id="btn-theme" aria-label="Đổi màu bầu trời đêm" title="Đổi bầu trời (Thông xanh / Cực quang / Tuyết vàng)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              <path d="M19 3v4M21 5h-4" stroke-linecap="round" />
+            </svg>
+          </button>
+
+          <button type="button" class="xm-icon-btn" id="btn-snow" aria-label="Chế độ tuyết rơi" title="Bật/tắt tuyết rơi dày">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07" />
+            </svg>
+          </button>
+
+          <button type="button" class="xm-icon-btn" id="btn-track" aria-label="Đổi giai điệu hộp nhạc" title="Đổi bản nhạc Giáng Sinh">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+          </button>
+
+          <button type="button" class="xm-icon-btn xm-sound-btn" id="btn-sound-top" aria-label="Bật hoặc tắt nhạc nền" aria-pressed="true" title="Bật / Tắt nhạc hộp nhạc">
+            <span class="xm-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Live Shared Wishes Panel (Right Side — See Everyone's Wishes in Real Time!) -->
+      <aside class="xm-wishes-feed" id="wishes-feed-panel" aria-label="Điều ước chung của mọi người trong phòng">
+        <div class="xm-feed-header">
+          <div>
+            <span class="xm-feed-kicker">ĐÈN TRỜI TRONG PHÒNG</span>
+            <h2 class="xm-feed-title">Điều Ước Của Nhau</h2>
+          </div>
+          <span class="xm-feed-count" id="feed-wish-count">0 ước</span>
+        </div>
+
+        <ul class="xm-feed-list" id="live-wishes-list"></ul>
+
+        <button type="button" class="xm-btn xm-btn-primary xm-feed-cta" id="btn-quick-santa">
+          <span>🎅 Gửi điều ước của bạn</span>
+        </button>
+      </aside>
+
+      <!-- Toast Notification -->
+      <div class="xm-gift-toast" id="gift-toast" role="status" aria-live="polite" hidden>
+        <span id="gift-toast-text"></span>
+      </div>
+
+      <!-- FLOATING MAGIC DOCK -->
+      <nav class="xm-dock" id="magic-dock" aria-label="Các khu vui chơi Giáng Sinh">
+        <button type="button" class="xm-dock-btn" id="dock-santa" title="Gửi điều ước đến Santa &amp; thả đèn trời chung">
+          <span class="xm-dock-ico" aria-hidden="true">🎅</span>
+          <span class="xm-dock-lbl">Ước Santa</span>
+        </button>
+
+        <button type="button" class="xm-dock-btn" id="dock-memories" title="Tải ảnh kỷ niệm (Công khai / Riêng tư / Chỉ người ấy thấy)">
+          <span class="xm-dock-ico" aria-hidden="true">📸</span>
+          <span class="xm-dock-lbl">Kỷ Niệm</span>
+        </button>
+
+        <button type="button" class="xm-dock-btn" id="dock-game" title="Chơi mini-game dễ đạt Chứng Nhận Giáng Sinh">
+          <span class="xm-dock-ico" aria-hidden="true">🎮</span>
+          <span class="xm-dock-lbl">Săn Quà</span>
+        </button>
+
+        <button type="button" class="xm-dock-btn" id="dock-prize" title="Mở rương quà hịn — Giải đặc biệt: Có Hiếu!">
+          <span class="xm-dock-ico" aria-hidden="true">🎁</span>
+          <span class="xm-dock-lbl">Quà Hịn</span>
+          <span class="xm-dock-badge" id="prize-badge" hidden>1</span>
+        </button>
+
+        <span class="xm-dock-sep" aria-hidden="true"></span>
+
+        <button type="button" class="xm-dock-btn" id="dock-hearts" title="Thả mưa tim ấm áp cho cả phòng cùng thấy">
+          <span class="xm-dock-ico" aria-hidden="true">💖</span>
+          <span class="xm-dock-lbl">Thả Tim</span>
+        </button>
+
+        <button type="button" class="xm-dock-btn" id="dock-sleigh" title="Gọi Ông Già Noel &amp; tuần lộc Rudolph bay ngang trời">
+          <span class="xm-dock-ico" aria-hidden="true">🛷</span>
+          <span class="xm-dock-lbl">Tuần Lộc</span>
+        </button>
+
+        <button type="button" class="xm-dock-btn" id="dock-fireworks" title="Bắn pháo hoa Giáng Sinh chung vui cùng mọi người">
+          <span class="xm-dock-ico" aria-hidden="true">🎆</span>
+          <span class="xm-dock-lbl">Pháo Hoa</span>
+        </button>
+      </nav>
+
+      <!-- =================================================================
+           MODAL 0: WELCOME / JOIN SHARED ROOM (Name & Room Code)
+           ================================================================= -->
+      <div class="xm-modal-backdrop" id="join-modal" role="dialog" aria-modal="true" aria-labelledby="join-heading" hidden>
+        <div class="xm-feature-card xm-join-card">
+          <p class="xm-eyebrow">GIÁNG SINH 2026 · BÊN BẠN BÈ &amp; NGƯỜI THÂN</p>
+          <h2 class="xm-studio-title" id="join-heading">Bước vào Ngôi Làng Giáng Sinh</h2>
+          <p class="xm-feature-desc">
+            Nhập tên của bạn để cùng mọi người thả đèn trời điều ước, chia sẻ ảnh kỷ niệm (có chế độ <strong>riêng tư</strong> &amp; <strong>chỉ người ấy thấy</strong>), chơi mini-game và săn quà hịn <strong>Có Hiếu</strong>!
+          </p>
+
+          <form id="join-form" class="xm-studio-form">
+            <div class="xm-form-grid">
+              <label class="xm-field">
+                <span>Tên của bạn</span>
+                <input type="text" id="join-name-input" maxlength="32" required placeholder="VD: Hiếu, Linh, Minh..." />
+              </label>
+
+              <label class="xm-field">
+                <span>Mã phòng chung</span>
+                <input type="text" id="join-room-input" maxlength="24" required placeholder="VD: NOEL-2026" />
+              </label>
+            </div>
+
+            <div class="xm-studio-footer">
+              <button type="submit" class="xm-btn xm-btn-primary">✨ Vào Ngôi Làng &amp; Bật Nhạc Noel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           MODAL 1: MINI-GAME ("Hứng Quà Đêm Noel" -> Sự Công Nhận)
+           ================================================================= -->
+      <div class="xm-modal-backdrop" id="game-modal" role="dialog" aria-modal="true" aria-labelledby="game-heading" hidden>
+        <div class="xm-feature-card xm-game-card">
+          <div class="xm-studio-header">
+            <div>
+              <p class="xm-eyebrow">THỬ THÁCH NHẸ NHÀNG · SỰ CÔNG NHẬN</p>
+              <h2 class="xm-studio-title" id="game-heading">Hứng Quà Đêm Noel</h2>
+            </div>
+            <button type="button" class="xm-studio-close" data-close-modal="game-modal" aria-label="Đóng mini-game">×</button>
+          </div>
+
+          <p class="xm-feature-desc">
+            Lái xe trượt tuyết hứng <strong>100 điểm</strong> quà &amp; sao vàng để nhận <strong>Chứng Nhận Giáng Sinh</strong> và mở khóa <strong>Rương Quà Hịn</strong>!
+          </p>
+
+          <div class="xm-game-hud">
+            <span id="game-score-label">Điểm: 0 / 100</span>
+            <div class="xm-game-bar"><i id="game-bar-fill"></i></div>
+          </div>
+
+          <div class="xm-game-stage">
+            <canvas id="game-canvas" class="xm-game-canvas" width="520" height="340"></canvas>
+
+            <div class="xm-game-victory" id="game-victory" hidden>
+              <div class="xm-cert-seal">🏅</div>
+              <p class="xm-eyebrow">CHỨNG NHẬN CHÍNH THỨC · GIÁNG SINH 2026</p>
+              <h3 class="xm-victory-title">Xuất Sắc Hoàn Thành!</h3>
+              <p class="xm-victory-sub">
+                Bạn đã chính thức được công nhận là <strong>Tay Săn Quà Siêu Hạng</strong> và nhận được <strong>+1 Lượt Mở Rương Quà Hịn</strong>!
+              </p>
+              <div class="xm-victory-actions">
+                <button type="button" class="xm-btn xm-btn-primary" id="btn-go-claim-prize">🎁 Mở Quà Hịn Ngay!</button>
+                <button type="button" class="xm-btn xm-btn-ghost" id="btn-replay-game">Chơi thêm lượt nữa</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           MODAL 2: RƯƠNG QUÀ HỊN & GIẢI ĐẶC BIỆT "CÓ HIẾU!"
+           ================================================================= -->
+      <div class="xm-modal-backdrop" id="prize-modal" role="dialog" aria-modal="true" aria-labelledby="prize-heading" hidden>
+        <div class="xm-feature-card xm-prize-card">
+          <div class="xm-studio-header">
+            <div>
+              <p class="xm-eyebrow">RƯƠNG QUÀ HỊN · MAY MẮN NHẤT LÀ CÓ HIẾU</p>
+              <h2 class="xm-studio-title" id="prize-heading">Hộp Quà Bí Mật 2026</h2>
+            </div>
+            <button type="button" class="xm-studio-close" data-close-modal="prize-modal" aria-label="Đóng hộp quà">×</button>
+          </div>
+
+          <div class="xm-box-arena" id="prize-arena">
+            <div class="xm-mystery-box" id="mystery-box" role="button" tabindex="0" aria-label="Bấm để mở hộp quà hịn">
+              <div class="xm-box-glow"></div>
+              <div class="xm-box-emoji">🎁</div>
+            </div>
+            <p class="xm-box-status" id="prize-status"></p>
+            <div class="xm-box-cta">
+              <button type="button" class="xm-btn xm-btn-primary" id="btn-open-mystery">Mở Quà Ngay ✨</button>
+              <button type="button" class="xm-btn xm-btn-ghost" id="btn-play-for-ticket">🎮 Chơi Mini-Game lấy lượt</button>
+            </div>
+          </div>
+
+          <div class="xm-prize-reveal" id="prize-reveal" hidden>
+            <span class="xm-rarity-pill" id="reveal-rarity">HUYỀN THOẠI</span>
+            <div class="xm-reveal-icon" id="reveal-icon">👑</div>
+            <h3 class="xm-reveal-title" id="reveal-title">CÓ HIẾU BÊN CẠNH!</h3>
+            <p class="xm-reveal-sub" id="reveal-sub"></p>
+            <p class="xm-reveal-desc" id="reveal-desc"></p>
+            <div class="xm-voucher-code" id="reveal-code">NOEL-2026-CO-HIEU-VIP</div>
+            <div class="xm-victory-actions">
+              <button type="button" class="xm-btn xm-btn-primary" id="btn-download-voucher">📥 Lưu Voucher Vàng PNG</button>
+              <button type="button" class="xm-btn xm-btn-ghost" id="btn-back-box">Xem bộ sưu tập</button>
+            </div>
+          </div>
+
+          <div class="xm-collection-wrap" id="prize-collection-wrap" hidden>
+            <h3 class="xm-sub-heading">Bộ Sưu Tập Quà Đã Nhận</h3>
+            <div class="xm-collection-grid" id="prize-collection"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           MODAL 3: TƯỜNG KỶ NIỆM POLAROID (3 CHẾ ĐỘ RIÊNG TƯ!)
+           ================================================================= -->
+      <div class="xm-modal-backdrop" id="memories-modal" role="dialog" aria-modal="true" aria-labelledby="memories-heading" hidden>
+        <div class="xm-feature-card xm-memories-card">
+          <div class="xm-studio-header">
+            <div>
+              <p class="xm-eyebrow">CHIA SẺ KỶ NIỆM · GIỮ TRỌN SỰ RIÊNG TƯ</p>
+              <h2 class="xm-studio-title" id="memories-heading">Tường Ảnh Kỷ Niệm 2026</h2>
+            </div>
+            <button type="button" class="xm-studio-close" data-close-modal="memories-modal" aria-label="Đóng tường kỷ niệm">×</button>
+          </div>
+
+          <!-- Upload Form with 3-Tier Privacy Selector -->
+          <form id="memory-form" class="xm-memory-upload">
+            <div class="xm-upload-row">
+              <label class="xm-file-drop" for="memory-file">
+                <input type="file" id="memory-file" accept="image/*" hidden />
+                <img id="memory-preview-img" alt="Ảnh xem trước" hidden />
+                <span id="memory-drop-label">📸 Chọn ảnh kỷ niệm để tải lên...</span>
+              </label>
+
+              <div class="xm-upload-fields">
+                <input type="text" id="memory-caption" maxlength="160" placeholder="Viết 1 dòng kỷ niệm thật đẹp..." required />
+
+                <!-- 3-Tier Privacy Selector -->
+                <div class="xm-privacy-row" role="radiogroup" aria-label="Quyền riêng tư của ảnh">
+                  <button type="button" class="xm-privacy-btn is-selected" data-privacy="public">🌐 Công khai</button>
+                  <button type="button" class="xm-privacy-btn" data-privacy="private">🔒 Chỉ mình tôi</button>
+                  <button type="button" class="xm-privacy-btn" data-privacy="secret">💌 Chỉ người ấy thấy</button>
+                </div>
+
+                <!-- Secret Recipient Fields (shown only when privacy === 'secret') -->
+                <div class="xm-secret-fields" id="secret-fields" hidden>
+                  <input type="text" id="memory-target-name" maxlength="36" placeholder="Tên người ấy (VD: Linh, Hiếu...)" />
+                  <input type="text" id="memory-passcode" maxlength="20" placeholder="Mật mã bí mật (không bắt buộc)" />
+                </div>
+
+                <div class="xm-tag-row" id="memory-tags">
+                  <button type="button" class="xm-tag-chip is-selected" data-tag="🎄 Noel 2026">🎄 Noel 2026</button>
+                  <button type="button" class="xm-tag-chip" data-tag="✨ Bên Hiếu">✨ Bên Hiếu</button>
+                  <button type="button" class="xm-tag-chip" data-tag="❄️ Mùa đông ấm">❄️ Mùa đông ấm</button>
+                  <button type="button" class="xm-tag-chip" data-tag="💖 Kỷ niệm đẹp">💖 Kỷ niệm đẹp</button>
+                </div>
+
+                <button type="submit" class="xm-btn xm-btn-primary xm-btn-sm">Treo ảnh lên tường ✨</button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Filter Tabs -->
+          <div class="xm-filter-tabs" id="memory-filter-tabs">
+            <button type="button" class="xm-filter-tab is-active" data-filter="all">Tất cả</button>
+            <button type="button" class="xm-filter-tab" data-filter="public">🌐 Công khai</button>
+            <button type="button" class="xm-filter-tab" data-filter="secret">💌 Bí mật</button>
+            <button type="button" class="xm-filter-tab" data-filter="private">🔒 Riêng tư của tôi</button>
+          </div>
+
+          <div class="xm-polaroid-grid" id="polaroid-grid"></div>
+        </div>
+      </div>
+
+      <!-- Secret Photo Unlock Dialog -->
+      <div class="xm-modal-backdrop" id="unlock-modal" role="dialog" aria-modal="true" aria-labelledby="unlock-heading" hidden>
+        <div class="xm-feature-card xm-unlock-card">
+          <div class="xm-studio-header">
+            <div>
+              <p class="xm-eyebrow">PHONG BÌ RIÊNG TƯ</p>
+              <h2 class="xm-studio-title" id="unlock-heading">Mở Ảnh Bí Mật</h2>
+            </div>
+            <button type="button" class="xm-studio-close" data-close-modal="unlock-modal" aria-label="Đóng">×</button>
+          </div>
+          <p class="xm-feature-desc" id="unlock-desc"></p>
+          <form id="unlock-form" class="xm-studio-form">
+            <label class="xm-field" id="unlock-passcode-wrap">
+              <span>Nhập mật mã bí mật</span>
+              <input type="password" id="unlock-passcode-input" maxlength="20" placeholder="Nhập mật mã..." />
+            </label>
+            <p class="xm-error-text" id="unlock-error" role="alert"></p>
+            <div class="xm-studio-footer">
+              <button type="submit" class="xm-btn xm-btn-primary">💌 Mở phong bì</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Lightbox for Full-Size Memory Photo -->
+      <div class="xm-modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to" hidden>
+        <div class="xm-lightbox-box">
+          <button type="button" class="xm-studio-close xm-lightbox-close" data-close-modal="lightbox-modal" aria-label="Đóng ảnh">×</button>
+          <img id="lightbox-img" alt="Ảnh kỷ niệm phóng to" />
+          <div class="xm-lightbox-meta">
+            <strong id="lightbox-author"></strong>
+            <p id="lightbox-caption"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           MODAL 4: HỘP THƯ GỬI ÔNG GIÀ NOEL (Shared with Room!)
+           ================================================================= -->
+      <div class="xm-modal-backdrop" id="santa-modal" role="dialog" aria-modal="true" aria-labelledby="santa-heading" hidden>
+        <div class="xm-feature-card xm-santa-card">
+          <div class="xm-studio-header">
+            <div>
+              <p class="xm-eyebrow">BƯU ĐIỆN BẮC CỰC · CHIA SẺ CÙNG CẢ PHÒNG</p>
+              <h2 class="xm-studio-title" id="santa-heading">Gửi Điều Ước Đến Santa Claus</h2>
+            </div>
+            <button type="button" class="xm-studio-close" data-close-modal="santa-modal" aria-label="Đóng hộp thư Santa">×</button>
+          </div>
+
+          <form id="santa-form" class="xm-studio-form">
+            <div class="xm-form-grid">
+              <label class="xm-field">
+                <span>Tên của bạn</span>
+                <input type="text" id="santa-name" maxlength="36" required placeholder="VD: Hiếu, Linh, Nam..." />
+              </label>
+
+              <label class="xm-field">
+                <span>Độ ngoan năm 2026: <strong id="santa-nice-label">Ngoan nhất vũ trụ 🌟</strong></span>
+                <input type="range" id="santa-nice-range" min="1" max="3" value="3" />
+              </label>
+            </div>
+
+            <label class="xm-field">
+              <span>Điều ước muốn gửi Ông Già Noel (mọi người trong phòng đều thấy &amp; chúc phúc!)</span>
+              <textarea id="santa-wish-input" rows="3" maxlength="240" required placeholder="Ông Già Noel ơi, Giáng Sinh 2026 này con ước..."></textarea>
+            </label>
+
+            <div class="xm-studio-footer">
+              <button type="submit" class="xm-btn xm-btn-primary">🎅 Đóng dấu &amp; Thả Đèn Trời Chung</button>
+            </div>
+          </form>
+
+          <div class="xm-santa-reply" id="santa-reply-box" hidden>
+            <div class="xm-north-stamp">SANTA APPROVED<br />24.12.2026</div>
+            <p class="xm-santa-reply-head">🎅 Hồi âm từ Ông Già Noel:</p>
+            <p class="xm-santa-reply-text" id="santa-reply-text"></p>
+          </div>
+
+          <div class="xm-wish-ledger">
+            <h3 class="xm-sub-heading">Điều Ước Của Mọi Người Trong Phòng</h3>
+            <ul class="xm-ledger-list" id="santa-ledger"></ul>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

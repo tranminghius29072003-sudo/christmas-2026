@@ -1,0 +1,2213 @@
+/* ==========================================================================
+   Merry Christmas 2026 — Cinematic Winter Card Stylesheet
+   ========================================================================== */
+
+:root {
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Core semantic tokens */
+  --gold: #f3d27a;
+  --gold-bright: #fae3a2;
+  --gold-deep: #c9a24e;
+  --sage: #a8c9c1;
+  --text-primary: #ecf3f4;
+  --text-secondary: #cfdfe2;
+  --text-muted: #8ea9ad;
+  --ink-dark: #09181f;
+
+  /* Glass surfaces */
+  --surface-glass: rgba(9, 25, 32, 0.78);
+  --surface-glass-strong: rgba(8, 22, 29, 0.9);
+  --border-gold-subtle: rgba(243, 210, 122, 0.24);
+  --border-gold-strong: rgba(243, 210, 122, 0.52);
+
+  /* Parchment letter tokens */
+  --paper: #f6efe2;
+  --paper-edge: #e9ddc7;
+  --paper-ink: #2c231f;
+  --paper-accent: #7a4e14;
+  --paper-muted: #6c5b48;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color-scheme: dark;
+  background-color: #050d13;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Root Container & Canvas Layers
+   ========================================================================== */
+
+.xmas {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  user-select: none;
+}
+
+.xm-scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+  cursor: crosshair;
+}
+
+.xm-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    transparent 45%,
+    rgba(2, 7, 12, 0.55) 100%
+  );
+}
+
+/* ==========================================================================
+   Top Bar
+   ========================================================================== */
+
+.xm-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  pointer-events: none;
+}
+
+.xm-brand-wrap,
+.xm-top-actions {
+  pointer-events: auto;
+}
+
+.xm-brand-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
+}
+
+.xmas:not([data-stage='intro']) .xm-brand-wrap {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.xm-brand-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.6rem;
+  color: var(--gold);
+  line-height: 1.1;
+  text-shadow: 0 2px 14px rgba(243, 210, 122, 0.25);
+}
+
+.xm-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.xm-progress-row[hidden] {
+  display: none;
+}
+
+.xm-progress-text {
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  color: var(--sage);
+}
+
+.xm-pips {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.xm-pip {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(168, 201, 193, 0.24);
+  border: 1px solid rgba(168, 201, 193, 0.45);
+  transition: all 0.45s var(--ease-spring);
+}
+
+.xm-pip.is-opened {
+  background: var(--gold);
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 10px rgba(243, 210, 122, 0.85);
+  transform: scale(1.18);
+}
+
+.xm-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.xm-countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(9, 25, 32, 0.62);
+  border: 1px solid rgba(243, 210, 122, 0.2);
+  backdrop-filter: blur(10px);
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.02em;
+  margin-right: 0.25rem;
+}
+
+.xm-countdown-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold);
+  animation: xmPulseSoft 2.4s ease-in-out infinite;
+}
+
+.xm-icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 210, 122, 0.24);
+  background: rgba(9, 25, 32, 0.65);
+  backdrop-filter: blur(10px);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-spring), border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.xm-icon-btn[hidden] {
+  display: none;
+}
+
+.xm-icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.xm-icon-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(16, 42, 52, 0.85);
+  transform: translateY(-2px);
+}
+
+.xm-icon-btn.is-active {
+  border-color: var(--gold);
+  color: var(--gold);
+  box-shadow: 0 0 14px rgba(243, 210, 122, 0.22);
+}
+
+/* Equalizer bars inside audio button */
+.xm-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+}
+
+.xm-eq i {
+  display: block;
+  width: 2.5px;
+  height: 5px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: height 0.2s ease;
+}
+
+.xm-sound-btn.is-playing .xm-eq i:nth-child(1) {
+  animation: xmEq 0.9s ease-in-out infinite;
+}
+.xm-sound-btn.is-playing .xm-eq i:nth-child(2) {
+  animation: xmEq 0.65s ease-in-out 0.15s infinite;
+}
+.xm-sound-btn.is-playing .xm-eq i:nth-child(3) {
+  animation: xmEq 0.8s ease-in-out 0.3s infinite;
+}
+
+.xm-sound-btn.is-muted {
+  opacity: 0.58;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.xm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.72rem 1.45rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.28s var(--ease-spring), box-shadow 0.3s ease, background-color 0.28s ease, border-color 0.28s ease, color 0.28s ease;
+}
+
+.xm-btn:active {
+  transform: scale(0.97);
+}
+
+.xm-btn-primary {
+  background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 55%, #e2b859 100%);
+  color: var(--ink-dark);
+  font-weight: 600;
+  box-shadow: 0 8px 28px rgba(243, 210, 122, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.xm-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 34px rgba(243, 210, 122, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.xm-btn-ghost {
+  background: rgba(9, 25, 32, 0.62);
+  border-color: rgba(243, 210, 122, 0.32);
+  color: var(--text-primary);
+  backdrop-filter: blur(10px);
+}
+
+.xm-btn-ghost:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  background: rgba(16, 40, 50, 0.8);
+  transform: translateY(-1px);
+}
+
+.xm-btn-sparkle {
+  font-size: 0.95rem;
+}
+
+.xm-dot-live {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6ee7b7;
+  box-shadow: 0 0 8px #6ee7b7;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.xm-btn-ghost[aria-pressed='false'] .xm-dot-live {
+  background: #64748b;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   STAGE 1: Intro Hero
+   ========================================================================== */
+
+.xm-intro {
+  position: fixed;
+  top: 50%;
+  left: clamp(1.5rem, 8vw, 7.5rem);
+  transform: translateY(-50%);
+  z-index: 15;
+  max-width: 470px;
+  transition: opacity 0.75s var(--ease-out-expo), transform 0.75s var(--ease-out-expo), visibility 0.75s;
+}
+
+.xmas:not([data-stage='intro']) .xm-intro {
+  opacity: 0;
+  transform: translateY(-56%) translateX(-24px);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.xm-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 0.85rem;
+}
+
+.xm-heading {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(3rem, 6vw, 4.75rem);
+  line-height: 1.04;
+  color: var(--gold);
+  text-shadow: 0 6px 32px rgba(243, 210, 122, 0.22);
+  margin-bottom: 1.25rem;
+}
+
+.xm-lead {
+  font-size: 1.04rem;
+  line-height: 1.72;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  max-width: 42ch;
+}
+
+.xm-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.xm-hint-subtle {
+  margin-top: 1.5rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+}
+
+/* ==========================================================================
+   STAGE 2: Interactive Ornaments Layer
+   ========================================================================== */
+
+.xm-ornaments-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.xm-ornament {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  margin-top: -17px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 224, 218, 0.7);
+  background: radial-gradient(circle at 32% 28%, #ffe1dc 0%, #ff5a63 36%, #be1523 76%, #6e0811 100%);
+  box-shadow:
+    0 0 18px rgba(255, 90, 99, 0.58),
+    0 6px 14px rgba(0, 0, 0, 0.35),
+    inset -4px -5px 8px rgba(60, 0, 10, 0.45);
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: 0;
+  transform: scale(0.2);
+  transition:
+    opacity 0.55s var(--ease-out-expo),
+    transform 0.6s var(--ease-spring),
+    background 0.45s ease,
+    box-shadow 0.45s ease,
+    border-color 0.45s ease;
+}
+
+/* Golden ornament crown cap */
+.xm-ornament::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 6px;
+  border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(90deg, #b88b32, #fae3a2, #b88b32);
+}
+
+/* Specular highlight dot */
+.xm-ornament::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 7px;
+  width: 8px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  transform: rotate(-32deg);
+}
+
+.xm-ornament.is-visible {
+  opacity: 1;
+  transform: scale(1);
+  animation: xmOrnamentBreathe 3.2s ease-in-out infinite;
+}
+
+.xm-ornament:hover {
+  transform: scale(1.22) !important;
+  box-shadow:
+    0 0 28px rgba(255, 118, 122, 0.9),
+    0 8px 18px rgba(0, 0, 0, 0.42);
+  z-index: 3;
+}
+
+.xm-ornament.is-opened {
+  border-color: rgba(255, 248, 224, 0.9);
+  background: radial-gradient(circle at 32% 28%, #fff9e2 0%, #f8d882 40%, #c89632 82%, #7d5712 100%);
+  box-shadow:
+    0 0 22px rgba(243, 210, 122, 0.8),
+    0 6px 14px rgba(0, 0, 0, 0.32),
+    inset -3px -4px 8px rgba(96, 62, 10, 0.45);
+  animation: xmOrnamentGoldGlow 4s ease-in-out infinite;
+}
+
+.xm-ornament.is-active {
+  box-shadow:
+    0 0 0 4px rgba(243, 210, 122, 0.3),
+    0 0 30px rgba(243, 210, 122, 0.95);
+}
+
+.xmas[data-stage='letter'] .xm-ornaments-layer {
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Gift Surprise Toast
+   ========================================================================== */
+
+.xm-gift-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.75rem;
+  transform: translateX(-50%);
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  background: var(--surface-glass-strong);
+  border: 1px solid var(--border-gold-strong);
+  backdrop-filter: blur(14px);
+  color: var(--gold-bright);
+  font-size: 0.88rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  animation: xmToastIn 0.4s var(--ease-out-expo);
+}
+
+.xm-gift-toast[hidden] {
+  display: none;
+}
+
+/* ==========================================================================
+   STAGE 2: Right Wish Panel
+   ========================================================================== */
+
+.xm-side-panel {
+  position: fixed;
+  top: 50%;
+  right: clamp(1.25rem, 5vw, 4.5rem);
+  transform: translateY(-50%) translateX(24px);
+  z-index: 16;
+  width: min(360px, calc(100vw - 2.5rem));
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo), visibility 0.7s;
+}
+
+.xmas[data-stage='interactive'] .xm-side-panel,
+.xmas[data-stage='building'] .xm-side-panel {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.xm-wish-card {
+  position: relative;
+  padding: 1.5rem 1.6rem;
+  border-radius: 18px;
+  background: var(--surface-glass);
+  border: 1px solid var(--border-gold-subtle);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.36);
+  overflow: hidden;
+}
+
+.xm-wish-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 1.5rem;
+  right: 1.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.65;
+}
+
+.xm-wish-card.is-swapping {
+  animation: xmCardSwap 0.48s var(--ease-out-expo);
+}
+
+.xm-wish-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.xm-wish-kicker {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+.xm-wish-badge {
+  color: var(--gold);
+  font-size: 0.95rem;
+}
+
+.xm-wish-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.65rem;
+  line-height: 1.22;
+  color: var(--gold);
+  margin-bottom: 0.65rem;
+}
+
+.xm-wish-body {
+  font-size: 0.94rem;
+  line-height: 1.72;
+  color: var(--text-secondary);
+}
+
+.xm-panel-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ==========================================================================
+   STAGE 3: Wax-Sealed Parchment Letter Modal
+   ========================================================================== */
+
+.xm-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.5rem 1.75rem;
+  overflow-y: auto;
+  background: rgba(4, 10, 16, 0.58);
+  backdrop-filter: blur(7px);
+  animation: xmFadeIn 0.4s ease forwards;
+}
+
+.xm-modal-backdrop[hidden] {
+  display: none;
+}
+
+.xm-letter-shell {
+  width: min(440px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+  margin-left: clamp(0px, 16vw, 210px);
+  animation: xmLetterReveal 0.65s var(--ease-out-expo) forwards;
+}
+
+.xm-parchment {
+  position: relative;
+  width: 100%;
+  padding: 2.75rem 2.1rem 2.2rem;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.6), transparent 55%),
+    linear-gradient(165deg, #f9f3e7 0%, var(--paper) 60%, var(--paper-edge) 100%);
+  color: var(--paper-ink);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(201, 162, 78, 0.35),
+    inset 0 0 36px rgba(138, 96, 36, 0.1);
+}
+
+/* Subtle gold filigree corners */
+.xm-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: rgba(168, 124, 48, 0.42);
+  border-style: solid;
+  pointer-events: none;
+}
+.xm-corner-tl {
+  top: 12px;
+  left: 12px;
+  border-width: 1.5px 0 0 1.5px;
+}
+.xm-corner-tr {
+  top: 12px;
+  right: 12px;
+  border-width: 1.5px 1.5px 0 0;
+}
+.xm-corner-bl {
+  bottom: 12px;
+  left: 12px;
+  border-width: 0 0 1.5px 1.5px;
+}
+.xm-corner-br {
+  bottom: 12px;
+  right: 12px;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+.xm-wax-seal {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #f4d88c 0%, var(--gold-deep) 60%, #8c631c 100%);
+  color: #3a260a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.35),
+    inset 0 2px 4px rgba(255, 250, 226, 0.65),
+    inset 0 -3px 6px rgba(74, 46, 8, 0.45);
+}
+
+.xm-wax-seal svg {
+  width: 22px;
+  height: 22px;
+}
+
+.xm-letter-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--paper-muted);
+  font-size: 1.45rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.xm-letter-close:hover {
+  color: var(--paper-ink);
+  background: rgba(122, 78, 20, 0.1);
+}
+
+.xm-letter-date {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--paper-muted);
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+.xm-letter-heading {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 2.1rem;
+  color: var(--paper-accent);
+  margin-bottom: 1.1rem;
+  line-height: 1.15;
+}
+
+.xm-letter-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  font-size: 0.93rem;
+  line-height: 1.78;
+  color: var(--paper-ink);
+}
+
+.xm-letter-body p {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: xmParagraphIn 0.65s var(--ease-out-expo) forwards;
+}
+
+.xm-letter-sign {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.1rem;
+}
+
+.xm-sign-label {
+  font-size: 0.84rem;
+  color: var(--paper-muted);
+}
+
+.xm-sign-name {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.75rem;
+  color: var(--paper-accent);
+}
+
+.xm-letter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+/* ==========================================================================
+   Personalize Studio Modal
+   ========================================================================== */
+
+.xm-studio-card {
+  width: min(540px, 100%);
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: 1.75rem;
+  border-radius: 20px;
+  background: var(--surface-glass-strong);
+  border: 1px solid var(--border-gold-subtle);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
+  animation: xmLetterReveal 0.45s var(--ease-out-expo) forwards;
+}
+
+.xm-studio-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.xm-studio-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 2rem;
+  color: var(--gold);
+  line-height: 1.1;
+}
+
+.xm-studio-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 210, 122, 0.25);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.xm-studio-close:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.xm-studio-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.xm-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.xm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  color: var(--sage);
+}
+
+.xm-field input,
+.xm-field textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid rgba(168, 201, 193, 0.25);
+  background: rgba(5, 14, 20, 0.72);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.xm-field input:focus,
+.xm-field textarea:focus {
+  border-color: var(--gold);
+}
+
+.xm-studio-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+}
+
+.xm-copy-feedback {
+  min-height: 1.25rem;
+  font-size: 0.82rem;
+  color: var(--gold-bright);
+  text-align: right;
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+
+@keyframes xmPulseSoft {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes xmEq {
+  0%,
+  100% {
+    height: 4px;
+  }
+  50% {
+    height: 14px;
+  }
+}
+
+@keyframes xmOrnamentBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes xmOrnamentGoldGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 18px rgba(243, 210, 122, 0.7), 0 6px 14px rgba(0, 0, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(250, 227, 162, 0.95), 0 6px 14px rgba(0, 0, 0, 0.3);
+  }
+}
+
+@keyframes xmCardSwap {
+  0% {
+    opacity: 0.35;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes xmFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes xmLetterReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes xmParagraphIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes xmToastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Mobile -> Tablet -> Desktop)
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .xm-topbar {
+    padding: 1rem 1.25rem;
+  }
+
+  .xm-countdown {
+    display: none;
+  }
+
+  .xm-intro {
+    top: auto;
+    bottom: 2.25rem;
+    left: 1.25rem;
+    right: 1.25rem;
+    transform: none;
+    max-width: none;
+    background: rgba(6, 18, 24, 0.72);
+    backdrop-filter: blur(12px);
+    padding: 1.4rem;
+    border-radius: 18px;
+    border: 1px solid rgba(243, 210, 122, 0.18);
+  }
+
+  .xmas:not([data-stage='intro']) .xm-intro {
+    transform: translateY(20px);
+  }
+
+  .xm-side-panel {
+    top: auto;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    left: 1.25rem;
+    width: auto;
+    transform: translateY(20px);
+  }
+
+  .xmas[data-stage='interactive'] .xm-side-panel,
+  .xmas[data-stage='building'] .xm-side-panel {
+    transform: translateY(0);
+  }
+
+  .xm-wish-card {
+    padding: 1.1rem 1.25rem;
+  }
+
+  .xm-wish-title {
+    font-size: 1.35rem;
+  }
+
+  .xm-wish-body {
+    font-size: 0.86rem;
+  }
+
+  .xm-letter-shell {
+    margin-left: 0;
+  }
+
+  .xm-parchment {
+    padding: 2.25rem 1.45rem 1.75rem;
+  }
+
+  .xm-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   Print Stylesheet (Clean Keepsake Letter Print)
+   ========================================================================== */
+
+@media print {
+  body {
+    background: #fff !important;
+    overflow: visible !important;
+  }
+
+  .xm-scene,
+  .xm-vignette,
+  .xm-topbar,
+  .xm-intro,
+  .xm-ornaments-layer,
+  .xm-side-panel,
+  .xm-gift-toast,
+  .xm-letter-actions,
+  .xm-letter-close {
+    display: none !important;
+  }
+
+  .xm-modal-backdrop {
+    position: static !important;
+    background: none !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+  }
+
+  .xm-letter-shell {
+    margin: 0 auto !important;
+    width: 100% !important;
+    max-width: 560px !important;
+  }
+
+  .xm-parchment {
+    box-shadow: none !important;
+    border: 1px solid #cbb382 !important;
+  }
+
+  .xm-letter-body p {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   Floating Magic Dock & Extended Feature Modals (Game, Prize, Memories, Santa)
+   ========================================================================== */
+
+.xm-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translateX(-50%) translateY(90px);
+  z-index: 22;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(8, 22, 30, 0.78);
+  border: 1px solid rgba(243, 210, 122, 0.28);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.7s var(--ease-out-expo), opacity 0.6s ease;
+}
+
+.xmas[data-stage='interactive'] .xm-dock,
+.xmas[data-stage='building'] .xm-dock {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.xm-dock-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.52rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.25s var(--ease-spring), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.xm-dock-btn:hover {
+  transform: translateY(-3px);
+  background: rgba(243, 210, 122, 0.14);
+  border-color: rgba(243, 210, 122, 0.35);
+  color: var(--gold-bright);
+}
+
+.xm-dock-btn:active {
+  transform: scale(0.95);
+}
+
+.xm-dock-ico {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.xm-dock-sep {
+  width: 1px;
+  height: 22px;
+  background: rgba(243, 210, 122, 0.22);
+  margin: 0 0.15rem;
+}
+
+.xm-dock-badge {
+  position: absolute;
+  top: -3px;
+  right: -2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffe082, #f59e0b);
+  color: #1c1204;
+  font-size: 0.68rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.8);
+  animation: xmPulseSoft 1.8s ease-in-out infinite;
+}
+
+.xm-dock-badge[hidden] {
+  display: none;
+}
+
+/* Position gift toast above the dock */
+.xm-gift-toast {
+  bottom: 5.5rem;
+}
+
+/* Shared Feature Modal Card */
+.xm-feature-card {
+  width: min(640px, 100%);
+  max-height: 88dvh;
+  overflow-y: auto;
+  padding: 1.75rem;
+  border-radius: 22px;
+  background: var(--surface-glass-strong);
+  border: 1px solid var(--border-gold-subtle);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+  animation: xmLetterReveal 0.48s var(--ease-out-expo) forwards;
+}
+
+.xm-memories-card {
+  width: min(820px, 100%);
+}
+
+.xm-feature-desc {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.xm-sub-heading {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+
+/* ---------------- Mini-Game ---------------- */
+
+.xm-game-hud {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+
+.xm-game-bar {
+  flex: 1;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(243, 210, 122, 0.25);
+  overflow: hidden;
+}
+
+.xm-game-bar i {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4ade80, var(--gold-bright));
+  box-shadow: 0 0 12px rgba(243, 210, 122, 0.65);
+  transition: width 0.22s var(--ease-out-expo);
+}
+
+.xm-game-stage {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(243, 210, 122, 0.28);
+  background: #071620;
+}
+
+.xm-game-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 520 / 340;
+  touch-action: none;
+  cursor: ew-resize;
+}
+
+.xm-game-victory {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+  background: rgba(6, 18, 26, 0.92);
+  backdrop-filter: blur(10px);
+  animation: xmFadeIn 0.4s ease forwards;
+}
+
+.xm-game-victory[hidden] {
+  display: none;
+}
+
+.xm-cert-seal {
+  font-size: 2.75rem;
+  margin-bottom: 0.4rem;
+  animation: xmPopBounce 0.6s var(--ease-spring);
+}
+
+.xm-victory-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 2.1rem;
+  color: var(--gold-bright);
+  margin-bottom: 0.5rem;
+}
+
+.xm-victory-sub {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 42ch;
+  margin-bottom: 1.25rem;
+}
+
+.xm-victory-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+/* ---------------- Mystery Gift Box & Jackpot "Có Hiếu" ---------------- */
+
+.xm-box-arena {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1rem 0 0.5rem;
+}
+
+.xm-box-arena[hidden] {
+  display: none;
+}
+
+.xm-mystery-box {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-bottom: 1rem;
+  transition: transform 0.3s var(--ease-spring);
+}
+
+.xm-mystery-box:hover {
+  transform: scale(1.08);
+}
+
+.xm-mystery-box.is-shaking {
+  animation: xmBoxShake 0.65s ease-in-out;
+}
+
+.xm-box-glow {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(243, 210, 122, 0.42) 0%, transparent 70%);
+  animation: xmPulseSoft 2.4s ease-in-out infinite;
+}
+
+.xm-box-emoji {
+  position: relative;
+  font-size: 5rem;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+}
+
+.xm-box-status {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 46ch;
+  margin-bottom: 1.25rem;
+}
+
+.xm-box-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.xm-prize-reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.5rem 1.25rem;
+  border-radius: 18px;
+  background: radial-gradient(circle at 50% 0%, rgba(243, 210, 122, 0.2), rgba(10, 26, 34, 0.85) 65%);
+  border: 1.5px solid var(--border-gold-strong);
+  animation: xmPopBounce 0.6s var(--ease-spring);
+}
+
+.xm-prize-reveal[hidden] {
+  display: none;
+}
+
+.xm-rarity-pill {
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
+  color: var(--ink-dark);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  margin-bottom: 0.75rem;
+}
+
+.xm-reveal-icon {
+  font-size: 3.6rem;
+  margin-bottom: 0.35rem;
+}
+
+.xm-reveal-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 2.3rem;
+  color: var(--gold-bright);
+  text-shadow: 0 0 24px rgba(243, 210, 122, 0.45);
+  margin-bottom: 0.3rem;
+}
+
+.xm-reveal-sub {
+  font-size: 0.82rem;
+  color: var(--sage);
+  margin-bottom: 0.85rem;
+}
+
+.xm-reveal-desc {
+  font-size: 0.92rem;
+  line-height: 1.68;
+  color: var(--text-primary);
+  max-width: 48ch;
+  margin-bottom: 1rem;
+}
+
+.xm-voucher-code {
+  padding: 0.45rem 1rem;
+  border-radius: 8px;
+  background: rgba(243, 210, 122, 0.12);
+  border: 1px dashed rgba(243, 210, 122, 0.48);
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: var(--gold-bright);
+  margin-bottom: 1.25rem;
+}
+
+.xm-collection-wrap {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(243, 210, 122, 0.18);
+}
+
+.xm-collection-wrap[hidden] {
+  display: none;
+}
+
+.xm-collection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.75rem;
+}
+
+.xm-mini-prize {
+  padding: 0.85rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(243, 210, 122, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.xm-mini-prize:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+}
+
+.xm-mini-prize strong {
+  font-size: 0.86rem;
+  color: var(--gold-bright);
+}
+
+.xm-mini-prize small {
+  font-size: 0.74rem;
+  color: var(--sage);
+}
+
+/* ---------------- Polaroid Photo Memory Wall ---------------- */
+
+.xm-memory-upload {
+  padding: 1rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(243, 210, 122, 0.2);
+  margin-bottom: 1.35rem;
+}
+
+.xm-upload-row {
+  display: grid;
+  grid-template-columns: 185px 1fr;
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.xm-file-drop {
+  position: relative;
+  min-height: 150px;
+  border-radius: 12px;
+  border: 1.5px dashed rgba(243, 210, 122, 0.42);
+  background: rgba(5, 14, 20, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--sage);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.xm-file-drop:hover {
+  border-color: var(--gold);
+  background: rgba(16, 36, 46, 0.7);
+}
+
+.xm-file-drop img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.xm-upload-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.xm-upload-fields input {
+  width: 100%;
+  padding: 0.62rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid rgba(168, 201, 193, 0.25);
+  background: rgba(5, 14, 20, 0.72);
+  font-size: 0.86rem;
+}
+
+.xm-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.xm-tag-chip {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(168, 201, 193, 0.26);
+  background: transparent;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.xm-tag-chip.is-selected {
+  background: rgba(243, 210, 122, 0.2);
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+.xm-btn-sm {
+  min-height: 40px;
+  padding: 0.5rem 1.15rem;
+  font-size: 0.84rem;
+  align-self: flex-start;
+}
+
+.xm-polaroid-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1.25rem;
+  padding: 0.5rem 0.25rem;
+}
+
+.xm-polaroid {
+  position: relative;
+  padding: 0.65rem 0.65rem 0.9rem;
+  border-radius: 6px;
+  background: #f9f5ec;
+  color: #2b231e;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+  transition: transform 0.32s var(--ease-spring), box-shadow 0.32s ease;
+}
+
+.xm-polaroid:hover {
+  transform: rotate(0deg) scale(1.04) !important;
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.58);
+  z-index: 4;
+}
+
+.xm-polaroid-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 3px;
+  cursor: zoom-in;
+  display: block;
+  background: #10242d;
+}
+
+.xm-polaroid-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(9, 25, 32, 0.78);
+  color: var(--gold-bright);
+  font-size: 0.68rem;
+  font-weight: 500;
+  backdrop-filter: blur(6px);
+}
+
+.xm-polaroid-caption {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: #362c26;
+}
+
+.xm-polaroid-foot {
+  margin-top: 0.55rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: #776450;
+}
+
+.xm-heart-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(180, 50, 60, 0.22);
+  background: rgba(255, 90, 99, 0.08);
+  color: #b4232c;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring), background-color 0.2s ease;
+}
+
+.xm-heart-btn:hover {
+  transform: scale(1.08);
+}
+
+.xm-heart-btn.is-liked {
+  background: rgba(255, 90, 99, 0.2);
+}
+
+.xm-lightbox-box {
+  position: relative;
+  max-width: min(860px, 94vw);
+  max-height: 90dvh;
+  background: #f9f5ec;
+  padding: 0.9rem;
+  border-radius: 12px;
+  color: #2b231e;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+}
+
+.xm-lightbox-box img {
+  display: block;
+  max-width: 100%;
+  max-height: 70dvh;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.xm-lightbox-close {
+  position: absolute;
+  top: -16px;
+  right: -16px;
+  background: #0a1b22;
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.xm-lightbox-meta {
+  padding-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+/* ---------------- Santa Claus North Pole Post ---------------- */
+
+.xm-santa-reply {
+  position: relative;
+  margin-top: 1.25rem;
+  padding: 1.2rem 1.3rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(246, 239, 226, 0.96), rgba(235, 222, 198, 0.95));
+  color: #2b221e;
+  border: 1px solid rgba(201, 162, 78, 0.6);
+  animation: xmPopBounce 0.55s var(--ease-spring);
+}
+
+.xm-santa-reply[hidden] {
+  display: none;
+}
+
+.xm-north-stamp {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  padding: 0.28rem 0.55rem;
+  border: 2px solid #b4232c;
+  border-radius: 6px;
+  color: #b4232c;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
+  transform: rotate(9deg);
+  opacity: 0.85;
+}
+
+.xm-santa-reply-head {
+  font-weight: 600;
+  color: #7a4e14;
+  margin-bottom: 0.35rem;
+  font-size: 0.88rem;
+}
+
+.xm-santa-reply-text {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  padding-right: 5.5rem;
+}
+
+.xm-wish-ledger {
+  margin-top: 1.4rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(243, 210, 122, 0.2);
+}
+
+.xm-ledger-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-height: 210px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.xm-ledger-item {
+  padding: 0.8rem 0.95rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(243, 210, 122, 0.16);
+}
+
+.xm-ledger-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: 0.78rem;
+  color: var(--gold-bright);
+}
+
+.xm-ledger-top span {
+  color: var(--sage);
+  font-size: 0.72rem;
+}
+
+.xm-ledger-item p {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+/* Keyframes */
+@keyframes xmPopBounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes xmBoxShake {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  20% { transform: rotate(-10deg) scale(1.06); }
+  40% { transform: rotate(10deg) scale(1.1); }
+  60% { transform: rotate(-12deg) scale(1.14); }
+  80% { transform: rotate(8deg) scale(1.18); }
+}
+
+@media (max-width: 960px) {
+  .xm-dock {
+    bottom: 0.75rem;
+    max-width: calc(100vw - 1rem);
+    overflow-x: auto;
+    padding: 0.35rem 0.45rem;
+  }
+
+  .xm-dock-lbl {
+    display: none;
+  }
+
+  .xm-dock-btn {
+    padding: 0.52rem 0.72rem;
+  }
+
+  .xm-side-panel {
+    bottom: 4.5rem;
+  }
+
+  .xm-upload-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .xm-dock {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   Original Christmas Village Overrides (Shared Room, Live Wishes, 3-Tier Privacy)
+   ========================================================================== */
+
+.xm-brand-wrap {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.xm-brand-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.xm-room-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.36rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 210, 122, 0.36);
+  background: rgba(9, 25, 32, 0.72);
+  backdrop-filter: blur(10px);
+  color: var(--text-primary);
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: transform 0.22s var(--ease-spring), border-color 0.22s ease;
+}
+
+.xm-room-pill:hover {
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.xm-room-share-tag {
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
+  color: var(--ink-dark);
+  font-weight: 600;
+  font-size: 0.7rem;
+}
+
+.xm-user-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--sage);
+}
+
+.xm-link-btn {
+  border: none;
+  background: transparent;
+  color: var(--gold);
+  font-size: 0.78rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Always show the Magic Dock in the Christmas Village */
+.xm-dock {
+  transform: translateX(-50%) translateY(0) !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+/* Right Floating Live Wishes Feed */
+.xm-wishes-feed {
+  position: fixed;
+  top: 50%;
+  right: clamp(1rem, 3.2vw, 2.5rem);
+  transform: translateY(-50%);
+  z-index: 16;
+  width: min(340px, calc(100vw - 2rem));
+  max-height: 64dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.25rem;
+  border-radius: 20px;
+  background: rgba(8, 22, 30, 0.74);
+  border: 1px solid rgba(243, 210, 122, 0.26);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
+}
+
+.xm-feed-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.xm-feed-kicker {
+  display: block;
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  color: var(--sage);
+  font-weight: 600;
+}
+
+.xm-feed-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.55rem;
+  color: var(--gold);
+  line-height: 1.1;
+}
+
+.xm-feed-count {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(243, 210, 122, 0.14);
+  border: 1px solid rgba(243, 210, 122, 0.3);
+  font-size: 0.72rem;
+  color: var(--gold-bright);
+}
+
+.xm-feed-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+
+.xm-feed-item {
+  padding: 0.78rem 0.9rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(243, 210, 122, 0.15);
+  transition: border-color 0.22s ease, transform 0.22s ease;
+}
+
+.xm-feed-item:hover {
+  border-color: rgba(243, 210, 122, 0.38);
+}
+
+.xm-feed-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.3rem;
+  font-size: 0.78rem;
+  color: var(--gold-bright);
+}
+
+.xm-feed-item p {
+  font-size: 0.82rem;
+  line-height: 1.52;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.xm-bless-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 210, 122, 0.32);
+  background: rgba(243, 210, 122, 0.08);
+  color: var(--gold-bright);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring), background-color 0.2s ease;
+}
+
+.xm-bless-btn:hover {
+  background: rgba(243, 210, 122, 0.22);
+  transform: scale(1.04);
+}
+
+.xm-feed-cta {
+  width: 100%;
+  min-height: 42px;
+  font-size: 0.86rem;
+}
+
+/* 3-Tier Privacy Selector & Secret Polaroid Envelope */
+.xm-privacy-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.xm-privacy-btn {
+  padding: 0.38rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid rgba(168, 201, 193, 0.28);
+  background: rgba(5, 14, 20, 0.6);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.xm-privacy-btn.is-selected {
+  background: rgba(243, 210, 122, 0.22);
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+.xm-secret-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+
+.xm-secret-fields[hidden] {
+  display: none;
+}
+
+.xm-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.xm-filter-tab {
+  padding: 0.34rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 210, 122, 0.22);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.xm-filter-tab.is-active {
+  background: var(--gold);
+  color: var(--ink-dark);
+  font-weight: 600;
+  border-color: var(--gold);
+}
+
+.xm-privacy-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+}
+
+.xm-privacy-badge.is-public {
+  background: rgba(16, 84, 72, 0.85);
+  color: #a7f3d0;
+}
+
+.xm-privacy-badge.is-private {
+  background: rgba(55, 65, 81, 0.88);
+  color: #e5e7eb;
+}
+
+.xm-privacy-badge.is-secret {
+  background: rgba(153, 27, 45, 0.88);
+  color: #fde68a;
+}
+
+.xm-secret-cover {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 4px;
+  background: radial-gradient(circle at 50% 35%, #2b1623, #110c16);
+  border: 1px dashed rgba(243, 210, 122, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  gap: 0.5rem;
+  color: var(--gold-bright);
+  cursor: pointer;
+}
+
+.xm-secret-cover-ico {
+  font-size: 2.2rem;
+}
+
+.xm-secret-cover span {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #f3e4c2;
+}
+
+.xm-join-card,
+.xm-unlock-card {
+  width: min(490px, 100%);
+}
+
+.xm-error-text {
+  min-height: 1.1rem;
+  font-size: 0.82rem;
+  color: #fca5a5;
+}
+
+@media (max-width: 960px) {
+  .xm-wishes-feed {
+    display: none;
+  }
+  .xm-secret-fields {
+    grid-template-columns: 1fr;
+  }
+}
